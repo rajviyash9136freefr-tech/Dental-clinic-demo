@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="calm-sage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARCADIA DENTAL — Thoughtful dentistry, modern technology and a calmer patient experience. A four-theme studio showcase demonstration website.">
+  <title>ARCADIA DENTAL — Confidence Begins With Your Smile</title>
+
+  <!-- Restore saved theme before first paint to prevent flickering -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('arcadia_demo_theme');
+        var valid = ['calm-sage', 'ivory-luxury', 'ocean-clinical', 'rose-stone'];
+        if (saved && valid.indexOf(saved) !== -1) {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+      document.documentElement.classList.add('js-enabled');
+    })();
+  </script>
+
+  <!-- Typography: Playfair Display (Editorial Serif) + DM Sans (Modern Humanist Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup" aria-label="ARCADIA DENTAL Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="currentColor" stroke-width="1.4" opacity="0.28"/>
+            <path d="M8.5 19.5C10.8 24.4 14.2 26.8 18 26.8C21.8 26.8 25.2 24.4 27.5 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12.2 14.5C14.1 11.4 21.9 11.4 23.8 14.5" stroke="var(--core-primary)" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="1.6" fill="var(--core-primary)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ARCADIA</span>
+          <span class="brand-sub">DENTAL STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active">Home</a></li>
+          <li><a href="#treatments" class="nav-link">Treatments</a></li>
+          <li><a href="#approach" class="nav-link">Our Approach</a></li>
+          <li><a href="#gallery" class="nav-link">Smile Gallery</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#appointment" class="btn btn-primary btn-sm header-cta">
+          <span class="cta-label-desktop">Book Appointment</span>
+          <span class="cta-label-mobile">Book</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-icon-open" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="15" y2="17"/>
+            </svg>
+          </span>
+          <span class="menu-icon-close" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-top">
+        <span class="demo-pill-tag">Demo Studio Concept</span>
+        <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile menu links">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#treatments" class="mobile-nav-link">Treatments</a></li>
+          <li><a href="#approach" class="mobile-nav-link">Our Approach</a></li>
+          <li><a href="#gallery" class="mobile-nav-link">Smile Gallery</a></li>
+          <li><a href="#reviews" class="mobile-nav-link">Reviews</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="#appointment" class="btn btn-primary btn-full mobile-drawer-cta">Book Appointment</a>
+        <p class="mobile-drawer-note">Fictional demo showcase for dental clinics. Theme Studio available at bottom right.</p>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="eyebrow">YOUR DENTAL CARE, REIMAGINED</span>
+            <span class="demo-chip" title="Fictional dental clinic concept built for demonstration">Concept Demo</span>
+          </div>
+
+          <h1 class="hero-title">
+            A healthier smile.<br>
+            A <span class="hero-accent">more confident you.</span>
+          </h1>
+
+          <p class="hero-description">
+            Thoughtful dentistry, modern technology and a more comfortable experience — designed around you.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#treatments" class="btn btn-secondary">
+              <span>Explore Treatments</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#appointment" class="btn btn-primary">
+              <span>Book Your Visit</span>
+            </a>
+          </div>
+
+          <p class="hero-trust-line">
+            <span class="trust-dot" aria-hidden="true"></span>
+            Personalised care &middot; Modern technology &middot; A gentler experience
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="https://images.pexels.com/photos/6812453/pexels-photo-6812453.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Calm, sunlit minimalist dental consultation room with modern ergonomic chair and warm architectural oak cabinetry"
+              class="hero-image"
+              fetchpriority="high"
+            >
+            <div class="hero-image-overlay" aria-hidden="true"></div>
+
+            <!-- Subtle Top Trust Badge -->
+            <div class="hero-badge-top">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Studio-grade comfort</span>
+            </div>
+
+            <!-- Floating Subtle Appointment Card -->
+            <div class="hero-floating-card">
+              <div class="floating-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div class="floating-card-body">
+                <span class="floating-card-kicker">Calm, unhurried visits</span>
+                <strong class="floating-card-title">Mon – Sat Consultations</strong>
+              </div>
+              <a href="#appointment" class="floating-card-link" aria-label="Request a consultation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRUST STRIP -->
+    <section class="trust-strip" aria-label="Care pillars">
+      <div class="container">
+        <ul class="trust-grid">
+          <li class="trust-item reveal">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="trust-title">Patient-first care</h2>
+              <p class="trust-copy">Unhurried appointments built around your comfort and peace of mind.</p>
+            </div>
+          </li>
+
+          <li class="trust-item reveal">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <line x1="7" y1="12" x2="17" y2="12"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="trust-title">Modern technology</h2>
+              <p class="trust-copy">Digital scanning and gentle diagnostics for clearer, more accurate planning.</p>
+            </div>
+          </li>
+
+          <li class="trust-item reveal">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/>
+                <line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/>
+                <line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/>
+                <line x1="9" y1="8" x2="15" y2="8"/>
+                <line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="trust-title">Personalized treatment</h2>
+              <p class="trust-copy">Every care plan is explained openly and tailored to your natural smile.</p>
+            </div>
+          </li>
+
+          <li class="trust-item reveal">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="trust-title">Comfort-focused experience</h2>
+              <p class="trust-copy">Quiet rooms, soft daylight and thoughtful guidance at every step.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT / PHILOSOPHY SECTION -->
+    <section class="section about-section" id="approach">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-image-wrap">
+            <img
+              src="https://images.pexels.com/photos/6627354/pexels-photo-6627354.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Dentist explaining a digital dental scan transparently with a patient during a calm consultation"
+              class="about-image"
+              loading="lazy"
+            >
+          </div>
+          <div class="editorial-detail-tag" aria-hidden="true">
+            <span class="detail-index">01</span>
+            <span class="detail-divider"></span>
+            <span class="detail-label">Studio Philosophy</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="eyebrow">OUR APPROACH</span>
+          <h2 class="section-title">Care that feels different.</h2>
+          <p class="lead-copy">
+            Most people don't avoid dental visits because of dentistry itself — they avoid feeling rushed, overwhelmed, or kept in the dark.
+          </p>
+          <p class="body-copy">
+            At ARCADIA DENTAL, every visit begins with a calm conversation. Before any treatment is recommended, we walk you through your digital scans clearly, answer every question without jargon, and outline comfortable options tailored to your goals and pace.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-row">
+              <span class="pillar-marker" aria-hidden="true"></span>
+              <div>
+                <h3>Clear, visual consultations</h3>
+                <p>See what we see on screen so every decision feels informed and collaborative.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <span class="pillar-marker" aria-hidden="true"></span>
+              <div>
+                <h3>Designed for calm</h3>
+                <p>Warm studio architecture, gentle techniques and respect for your time.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cta-row">
+            <a href="#appointment" class="btn btn-primary">Schedule a First Visit</a>
+            <span class="brand-tagline-note">&ldquo;Confidence begins with your smile.&rdquo;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TREATMENTS SECTION -->
+    <section class="section treatments-section" id="treatments">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">TREATMENTS &amp; CARE</span>
+            <h2 class="section-title">Complete care for every smile.</h2>
+          </div>
+          <p class="section-intro">
+            From gentle preventive hygiene to precision restorative and aesthetic dentistry — explore how we care for your long-term oral health.
+          </p>
+        </div>
+
+        <div class="treatments-grid">
+          <!-- 1. General Dentistry -->
+          <article class="treatment-card card-span-7 reveal" data-treatment="General Dentistry">
+            <div class="treatment-media">
+              <img
+                src="https://images.pexels.com/photos/3845766/pexels-photo-3845766.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Dentist conducting a gentle routine dental checkup in a bright modern suite"
+                loading="lazy"
+              >
+              <span class="treatment-num">01</span>
+            </div>
+            <div class="treatment-body">
+              <h3 class="treatment-title">General Dentistry</h3>
+              <p class="treatment-desc">
+                Thorough checkups, gentle preventive cleanings, digital low-dose imaging and conservative care to protect your natural teeth for life.
+              </p>
+              <button type="button" class="treatment-action" data-open-treatment="General Dentistry">
+                <span>Explore treatment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Teeth Whitening -->
+          <article class="treatment-card card-span-5 reveal" data-treatment="Teeth Whitening">
+            <div class="treatment-media">
+              <img
+                src="https://images.pexels.com/photos/6627572/pexels-photo-6627572.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Dentist matching natural enamel tooth shade carefully with a patient"
+                loading="lazy"
+              >
+              <span class="treatment-num">02</span>
+            </div>
+            <div class="treatment-body">
+              <h3 class="treatment-title">Teeth Whitening</h3>
+              <p class="treatment-desc">
+                Enamel-safe shade brightening in-studio or via custom home trays for a luminous, natural-looking refresh without harsh sensitivity.
+              </p>
+              <button type="button" class="treatment-action" data-open-treatment="Teeth Whitening">
+                <span>Explore treatment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Dental Implants -->
+          <article class="treatment-card card-span-5 reveal" data-treatment="Dental Implants">
+            <div class="treatment-media">
+              <img
+                src="https://images.unsplash.com/photo-1609918438269-9a4c5f8fe3a4?auto=format&fit=crop&w=1000&q=80"
+                alt="Detailed ceramic dental crown and precision implant restoration model"
+                loading="lazy"
+              >
+              <span class="treatment-num">03</span>
+            </div>
+            <div class="treatment-body">
+              <h3 class="treatment-title">Dental Implants</h3>
+              <p class="treatment-desc">
+                3D-guided implant planning and custom ceramic restorations crafted to feel secure, balanced and indistinguishable from natural teeth.
+              </p>
+              <button type="button" class="treatment-action" data-open-treatment="Dental Implants">
+                <span>Explore treatment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Invisalign & Orthodontics -->
+          <article class="treatment-card card-span-7 reveal" data-treatment="Invisalign & Orthodontics">
+            <div class="treatment-media">
+              <img
+                src="https://images.pexels.com/photos/3845985/pexels-photo-3845985.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Clean minimalist hand holding a transparent orthodontic clear aligner"
+                loading="lazy"
+              >
+              <span class="treatment-num">04</span>
+            </div>
+            <div class="treatment-body">
+              <h3 class="treatment-title">Invisalign &amp; Orthodontics</h3>
+              <p class="treatment-desc">
+                Discreet clear aligner therapy mapped digitally in 3D, allowing you to preview tooth alignment step by step around your daily routine.
+              </p>
+              <button type="button" class="treatment-action" data-open-treatment="Invisalign & Orthodontics">
+                <span>Explore treatment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Root Canal Treatment -->
+          <article class="treatment-card card-span-6 reveal" data-treatment="Root Canal Treatment">
+            <div class="treatment-media">
+              <img
+                src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80"
+                alt="Dental clinician examining detailed 3D root anatomy scans on a lightbox"
+                loading="lazy"
+              >
+              <span class="treatment-num">05</span>
+            </div>
+            <div class="treatment-body">
+              <h3 class="treatment-title">Root Canal Treatment</h3>
+              <p class="treatment-desc">
+                Calm, precision-guided endodontic care focused on relieving discomfort gently and preserving your natural tooth structure.
+              </p>
+              <button type="button" class="treatment-action" data-open-treatment="Root Canal Treatment">
+                <span>Explore treatment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Veneers & Smile Design -->
+          <article class="treatment-card card-span-6 reveal" data-treatment="Veneers & Smile Design">
+            <div class="treatment-media">
+              <img
+                src="https://images.pexels.com/photos/3845623/pexels-photo-3845623.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Clinician consulting with a smiling patient while selecting natural porcelain shade options"
+                loading="lazy"
+              >
+              <span class="treatment-num">06</span>
+            </div>
+            <div class="treatment-body">
+              <h3 class="treatment-title">Veneers &amp; Smile Design</h3>
+              <p class="treatment-desc">
+                Ultra-thin handcrafted porcelain veneers proportioned to your facial balance, subtle translucency and natural expression.
+              </p>
+              <button type="button" class="treatment-action" data-open-treatment="Veneers & Smile Design">
+                <span>Explore treatment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMFORT / WHY CHOOSE US (THEME CONTRAST BAND) -->
+    <section class="section comfort-section" id="comfort">
+      <div class="container comfort-grid">
+        <div class="comfort-content reveal">
+          <span class="eyebrow eyebrow-on-dark">THE STUDIO EXPERIENCE</span>
+          <h2 class="section-title section-title-on-dark">
+            Modern dentistry.<br>
+            A more human experience.
+          </h2>
+          <p class="comfort-lead">
+            Every detail of our space and clinical flow is thoughtfully planned to replace dental anxiety with clarity, warmth and genuine respect.
+          </p>
+
+          <ul class="comfort-list">
+            <li class="comfort-item">
+              <span class="comfort-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Gentle, attentive care</h3>
+                <p>We check in with you throughout your appointment and move comfortably at your pace.</p>
+              </div>
+            </li>
+            <li class="comfort-item">
+              <span class="comfort-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Clear treatment explanations</h3>
+                <p>Transparent options and straightforward step-by-step guidance before anything begins.</p>
+              </div>
+            </li>
+            <li class="comfort-item">
+              <span class="comfort-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Modern equipment &amp; precision</h3>
+                <p>Quiet digital workflows, optical magnification and comfortable diagnostic imaging.</p>
+              </div>
+            </li>
+            <li class="comfort-item">
+              <span class="comfort-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Personalized care plans</h3>
+                <p>Recommendations built around your long-term dental health, never one-size-fits-all packages.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="comfort-visual reveal">
+          <div class="comfort-frame">
+            <img
+              src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Patient smiling comfortably while conversing with a dentist in a bright modern treatment suite"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SMILE GALLERY -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">SMILE GALLERY</span>
+            <h2 class="section-title">Natural harmony, thoughtfully crafted.</h2>
+          </div>
+          <p class="section-intro">
+            Visual showcase of natural enamel aesthetics and calm clinical surroundings. <em>Images below are illustrative demo visuals, not actual patient results.</em>
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-tall reveal">
+            <div class="gallery-media">
+              <img
+                src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Portrait of a woman with a natural, warm, unretouched smile in soft daylight"
+                loading="lazy"
+              >
+              <span class="gallery-badge">Illustrative Demo</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Natural Shade Balance</h3>
+              <p>Subtle brightness that preserves lifelike texture and natural enamel warmth.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal">
+            <div class="gallery-media">
+              <img
+                src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Natural portrait of a smiling young woman outdoors in soft daylight"
+                loading="lazy"
+              >
+              <span class="gallery-badge">Illustrative Demo</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Balanced Alignment</h3>
+              <p>Gentle orthodontic harmony designed around natural facial symmetry.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal">
+            <div class="gallery-media">
+              <img
+                src="https://images.pexels.com/photos/3845759/pexels-photo-3845759.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Patient smiling into a hand mirror during a calm dental visit"
+                loading="lazy"
+              >
+              <span class="gallery-badge">Illustrative Demo</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Chairside Confidence</h3>
+              <p>Collaborative shade review and finishing details before completion.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-wide reveal">
+            <div class="gallery-media">
+              <img
+                src="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Clean minimalist dental treatment suite bathed in soft natural light"
+                loading="lazy"
+              >
+              <span class="gallery-badge">Studio Preview</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Serene Treatment Suites</h3>
+              <p>Private, softly lit clinical rooms created for calm focus and comfort.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SAMPLE REVIEWS (DEMO) -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">PATIENT PERSPECTIVES</span>
+          <h2 class="section-title">Kind words, thoughtfully shared.</h2>
+          <p class="demo-disclaimer-line">
+            Sample placeholder reviews created strictly for website demonstration purposes — not actual patient testimonials or verified third-party ratings.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-tag">Sample Review &middot; Demo</span>
+              <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
+            </div>
+            <blockquote class="review-quote">
+              I used to postpone checkups for years out of nervousness. Here everything was explained on screen calmly before anything started, and the whole visit felt peaceful.
+            </blockquote>
+            <footer class="review-author">
+              <span class="author-avatar" aria-hidden="true">AK</span>
+              <div>
+                <p class="author-name">Ananya K. <span class="author-sample">(Sample)</span></p>
+                <p class="author-meta">First Consultation &amp; Preventive Care</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-tag">Sample Review &middot; Demo</span>
+              <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
+            </div>
+            <blockquote class="review-quote">
+              The space feels more like a quiet design studio than a clinic. My clear aligner plan was clear from day one, with zero pressure or rushed answers.
+            </blockquote>
+            <footer class="review-author">
+              <span class="author-avatar" aria-hidden="true">RM</span>
+              <div>
+                <p class="author-name">Rohan M. <span class="author-sample">(Sample)</span></p>
+                <p class="author-meta">Invisalign &amp; Clear Aligners</p>
+              </div>
+            </footer>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-tag">Sample Review &middot; Demo</span>
+              <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
+            </div>
+            <blockquote class="review-quote">
+              From gentle cleaning to subtle shade brightening, everything was balanced and natural. It never felt artificial — just a healthier version of my own smile.
+            </blockquote>
+            <footer class="review-author">
+              <span class="author-avatar" aria-hidden="true">SP</span>
+              <div>
+                <p class="author-name">Sneha P. <span class="author-sample">(Sample)</span></p>
+                <p class="author-meta">Teeth Whitening &amp; Hygiene</p>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ SECTION -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-aside reveal">
+          <span class="eyebrow">FREQUENTLY ASKED</span>
+          <h2 class="section-title">Questions, answered clearly.</h2>
+          <p class="body-copy">
+            Everything you may want to know before scheduling your first consultation at our studio.
+          </p>
+          <a href="#appointment" class="btn btn-secondary faq-cta">Ask &amp; Request a Visit</a>
+        </div>
+
+        <div class="faq-list reveal" id="faq-accordion">
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>Do I need to book an appointment before visiting?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel is-open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p>
+                  Yes, we recommend requesting an appointment in advance so we can dedicate unhurried one-on-one time to your consultation without wait-room delays. For urgent dental discomfort, please call or message us on WhatsApp and our front desk will check same-day availability.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>What should I expect during my first consultation?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>
+                  Your first visit begins with a calm conversation about your dental history, comfort preferences and goals, followed by a gentle examination and digital imaging if appropriate. We review findings clearly on screen and outline transparent options before any procedure is scheduled.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>Do you offer teeth whitening?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>
+                  Yes. After checking your enamel and gum health to ensure whitening is suitable, we offer gentle in-studio brightening sessions as well as custom-fitted take-home trays calibrated for natural-looking shade enhancement and minimal sensitivity.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span>How can I maintain good oral health?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p>
+                  Consistent daily habits make the biggest difference: gentle twice-daily brushing with fluoride toothpaste, daily interdental cleaning or flossing, staying hydrated, moderating acidic or sugary snacks, and keeping routine six-month preventive checkups.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                <span>How do I reschedule my appointment?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel-inner">
+                <p>
+                  Plans change — simply call our reception line or send us a quick WhatsApp message with your name and preferred new day or time, ideally 24 hours ahead, and our coordinators will happily adjust your visit.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LOCATION & CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-card-head">
+            <span class="eyebrow">VISIT &amp; CONNECT</span>
+            <span class="demo-chip">Demo Placeholder Details</span>
+          </div>
+          <h2 class="section-title">Find our studio in Ahmedabad.</h2>
+          <p class="body-copy">
+            Have a question before booking? Reach out by phone or WhatsApp, or explore the general neighborhood setting for this clinic demo.
+          </p>
+
+          <dl class="contact-details">
+            <div class="contact-row">
+              <dt>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                Demo Address
+              </dt>
+              <dd>
+                <strong>Bodakdev / Sindhu Bhavan Road Area</strong><br>
+                Ahmedabad, Gujarat 380054, India
+                <span class="field-subnote">Fictional demo concept address — not an active physical clinic</span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                Demo Phone
+              </dt>
+              <dd>
+                <a href="tel:+919800000000" id="contact-phone-link" class="inline-contact-link">+91 98000 00000 (Demo)</a>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+                Opening Hours
+              </dt>
+              <dd>
+                Monday – Saturday: 9:30 AM – 7:30 PM<br>
+                Sunday: Closed
+              </dd>
+            </div>
+          </dl>
+
+          <div class="contact-actions">
+            <a href="tel:+919800000000" id="btn-call-clinic" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Call Clinic</span>
+            </a>
+
+            <a href="#appointment" id="btn-whatsapp-direct" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a href="#appointment" class="btn btn-primary">
+              <span>Request Appointment</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="map-column reveal">
+          <div class="map-frame">
+            <iframe
+              title="General map of Sindhu Bhavan Road, Bodakdev, Ahmedabad for dental website demonstration"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7343.3!2d72.5025!3d23.0405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1700000000000"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="map-footer-bar">
+            <p class="map-caption">
+              General real-world area shown for demo context (Sindhu Bhavan Rd, Bodakdev, Ahmedabad).
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Sindhu+Bhavan+Road,+Bodakdev,+Ahmedabad,+Gujarat+380054"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              <span>Get Directions</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL MAIN SECTION BEFORE FOOTER: APPOINTMENT BOOKING -->
+    <section class="section booking-section" id="appointment">
+      <div class="container booking-grid">
+        <div class="booking-intro reveal">
+          <span class="eyebrow">APPOINTMENT REQUEST</span>
+          <h2 class="section-title">Your smile deserves a little time.</h2>
+          <p class="lead-copy">
+            Tell us a little about yourself. Our team will connect with you to confirm your appointment.
+          </p>
+
+          <ol class="booking-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <h3>Share your visit preferences</h3>
+                <p>Enter your details and optional preferred date or treatment interest.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <h3>Send via WhatsApp</h3>
+                <p>Your request opens pre-formatted in WhatsApp so you can send it in one tap.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <h3>Receive time confirmation</h3>
+                <p>Submission sends an appointment request only — our front desk follows up to confirm availability.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="demo-config-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <p>
+              <strong>Demo Notice:</strong> Currently configured with a placeholder WhatsApp number (<code>CLINIC_CONFIG.whatsappNumber</code> in <code>script.js</code>). Replace it with the real clinic WhatsApp number before live deployment.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-card reveal">
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="booking-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="booking-name"
+                  name="fullName"
+                  placeholder="e.g. Aarav Patel"
+                  autocomplete="name"
+                  required
+                >
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-age">Age <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="number"
+                  id="booking-age"
+                  name="age"
+                  min="1"
+                  max="120"
+                  inputmode="numeric"
+                  placeholder="e.g. 32"
+                  required
+                >
+                <span class="field-error" id="error-age" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="booking-gender">Gender <span class="req" aria-hidden="true">*</span></label>
+                <select id="booking-gender" name="gender" required>
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <span class="field-error" id="error-gender" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="tel"
+                  id="booking-mobile"
+                  name="mobile"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="e.g. +91 98765 43210"
+                  required
+                >
+                <span class="field-error" id="error-mobile" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="booking-treatment">Treatment Required <span class="opt">(Optional)</span></label>
+                <select id="booking-treatment" name="treatment">
+                  <option value="">First Consultation / General Inquiry</option>
+                  <option value="General Dentistry">General Dentistry</option>
+                  <option value="Teeth Whitening">Teeth Whitening</option>
+                  <option value="Dental Implants">Dental Implants</option>
+                  <option value="Invisalign & Orthodontics">Invisalign &amp; Orthodontics</option>
+                  <option value="Root Canal Treatment">Root Canal Treatment</option>
+                  <option value="Veneers & Smile Design">Veneers &amp; Smile Design</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-date">Preferred Appointment Date <span class="opt">(Optional)</span></label>
+                <input type="date" id="booking-date" name="preferredDate">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-message">Message <span class="opt">(Optional)</span></label>
+              <textarea
+                id="booking-message"
+                name="message"
+                rows="3"
+                placeholder="Share preferred time of day, dental concerns, or questions for our team..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-submit">
+              <span>SEND APPOINTMENT REQUEST TO WHATSAPP</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+
+            <div id="booking-feedback" class="booking-feedback" role="status" aria-live="polite" hidden></div>
+
+            <p class="form-privacy-note">
+              Privacy &amp; Consent: Submitting prepares a local WhatsApp message directly on your device. No booking details are stored in your browser or sent to an external server. This is an appointment request only — our clinic team confirms exact timing separately.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand-lockup footer-brand" aria-label="ARCADIA DENTAL Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="currentColor" stroke-width="1.4" opacity="0.28"/>
+                <path d="M8.5 19.5C10.8 24.4 14.2 26.8 18 26.8C21.8 26.8 25.2 24.4 27.5 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12.2 14.5C14.1 11.4 21.9 11.4 23.8 14.5" stroke="var(--core-primary)" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="18" cy="18" r="1.6" fill="var(--core-primary)"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">ARCADIA</span>
+              <span class="brand-sub">DENTAL STUDIO</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Confidence begins with your smile.</p>
+          <p class="footer-demo-caption">
+            Fictional dental studio website created strictly as a 4-theme design showcase for client presentations.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#treatments">Treatments</a></li>
+            <li><a href="#approach">Our Approach</a></li>
+            <li><a href="#gallery">Smile Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Treatments</h3>
+          <ul class="footer-links">
+            <li><a href="#appointment" data-select-treatment="General Dentistry">General Dentistry</a></li>
+            <li><a href="#appointment" data-select-treatment="Teeth Whitening">Teeth Whitening</a></li>
+            <li><a href="#appointment" data-select-treatment="Dental Implants">Dental Implants</a></li>
+            <li><a href="#appointment" data-select-treatment="Invisalign & Orthodontics">Invisalign &amp; Orthodontics</a></li>
+            <li><a href="#appointment" data-select-treatment="Root Canal Treatment">Root Canal Treatment</a></li>
+            <li><a href="#appointment" data-select-treatment="Veneers & Smile Design">Veneers &amp; Smile Design</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact (Demo)</h3>
+          <ul class="footer-contact-list">
+            <li>Bodakdev / Sindhu Bhavan Rd Area,<br>Ahmedabad, Gujarat 380054</li>
+            <li><a href="tel:+919800000000" id="footer-phone-link">+91 98000 00000 (Demo)</a></li>
+            <li>Mon – Sat: 9:30 AM – 7:30 PM</li>
+          </ul>
+          <div class="social-row" aria-label="Demo social profiles">
+            <button type="button" class="social-btn" data-demo-social="Instagram" aria-label="Instagram (Demo placeholder)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </button>
+            <button type="button" class="social-btn" data-demo-social="Facebook" aria-label="Facebook (Demo placeholder)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </button>
+            <button type="button" class="social-btn" data-demo-social="LinkedIn" aria-label="LinkedIn (Demo placeholder)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> ARCADIA DENTAL (Fictional Demonstration Showcase). All images via Pexels &amp; Unsplash.</p>
+        <p class="footer-active-theme">Active palette: <strong id="footer-theme-name">Calm Sage</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TREATMENT DETAIL MODAL -->
+  <div class="modal-overlay" id="treatment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close treatment details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal-media-wrap">
+        <img id="modal-image" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow" id="modal-kicker">TREATMENT OVERVIEW</span>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-summary" id="modal-summary"></p>
+        <ul class="modal-points" id="modal-points"></ul>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="modal-book-btn">
+            <span>Request Consultation</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="modal-dismiss-btn">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING THEME STUDIO (Desktop Dock + Mobile Compact Control) -->
+  <aside class="theme-studio" id="theme-studio" aria-label="Theme Studio Selector">
+    <!-- Mobile compact trigger -->
+    <button
+      type="button"
+      class="theme-mobile-trigger"
+      id="theme-mobile-trigger"
+      aria-expanded="false"
+      aria-controls="theme-studio-panel"
+    >
+      <span class="theme-dots" id="mobile-active-dots" aria-hidden="true">
+        <span class="dot" style="background:#F7F8F5"></span>
+        <span class="dot" style="background:#427C78"></span>
+        <span class="dot" style="background:#1F3535"></span>
+      </span>
+      <span class="theme-mobile-label">Themes</span>
+      <svg class="theme-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+
+    <!-- Desktop pill bar & Mobile popover panel -->
+    <div class="theme-studio-panel" id="theme-studio-panel">
+      <div class="theme-studio-title">
+        <span class="studio-pulse" aria-hidden="true"></span>
+        <span>THEME STUDIO</span>
+      </div>
+
+      <div class="theme-options" role="group" aria-label="Select website color theme">
+        <button
+          type="button"
+          class="theme-btn is-active"
+          data-theme-choice="calm-sage"
+          aria-pressed="true"
+        >
+          <span class="theme-dots" aria-hidden="true">
+            <span class="dot" style="background:#F7F8F5"></span>
+            <span class="dot" style="background:#427C78"></span>
+            <span class="dot" style="background:#1F3535"></span>
+          </span>
+          <span class="theme-label">Calm Sage</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-btn"
+          data-theme-choice="ivory-luxury"
+          aria-pressed="false"
+        >
+          <span class="theme-dots" aria-hidden="true">
+            <span class="dot" style="background:#F5EFE6"></span>
+            <span class="dot" style="background:#B78B58"></span>
+            <span class="dot" style="background:#34302A"></span>
+          </span>
+          <span class="theme-label">Ivory Luxury</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-btn"
+          data-theme-choice="ocean-clinical"
+          aria-pressed="false"
+        >
+          <span class="theme-dots" aria-hidden="true">
+            <span class="dot" style="background:#F3F8FC"></span>
+            <span class="dot" style="background:#5296C8"></span>
+            <span class="dot" style="background:#18344F"></span>
+          </span>
+          <span class="theme-label">Ocean Clinical</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-btn"
+          data-theme-choice="rose-stone"
+          aria-pressed="false"
+        >
+          <span class="theme-dots" aria-hidden="true">
+            <span class="dot" style="background:#FAF7F2"></span>
+            <span class="dot" style="background:#B76E67"></span>
+            <span class="dot" style="background:#413332"></span>
+          </span>
+          <span class="theme-label">Rose &amp; Stone</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Demo Toast Notification -->
+  <div class="studio-toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
